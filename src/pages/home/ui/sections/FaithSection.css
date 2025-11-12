@@ -1,0 +1,51 @@
+.faith-section__header {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.faith-section__content {
+  max-width: 30rem;
+}
+
+.faith-section__cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.faith-section__card {
+  display: grid;
+  gap: 1rem;
+  background: var(--color-bg-secondary);
+  border-radius: 1rem;
+  padding: 2rem;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.faith-section__card-icon {
+  color: var(--color-primary);
+  font-size: 1.5rem;
+}
+
+@media (max-width: 64rem) {
+  .faith-section__cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 48rem) {
+  .faith-section__header {
+    flex-direction: column;
+    align-items: start;
+  }
+}
+
+@media (max-width: 36rem) {
+  .faith-section__cards {
+    grid-template-columns: 1fr;
+  }
+}

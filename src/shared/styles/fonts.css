@@ -1,0 +1,17 @@
+@font-face {
+  font-family: "Unbounded";
+  src: url("../assets/fonts/Unbounded-Light.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Unbounded";
+  src: url("../assets/fonts/Unbounded-Medium.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+}
+
+:root {
+  --font-primary: "Unbounded", serif;
+}

@@ -1,0 +1,22 @@
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.logo:hover {
+  opacity: 0.8;
+}
+
+.logo__icon {
+  font-size: 1.5rem;
+  color: var(--color-primary);
+}
+
+.logo__text {
+  font-size: 0.75rem;
+  max-width: 10rem;
+  text-align: left;
+}

@@ -1,0 +1,33 @@
+.nav-link {
+  color: inherit;
+  max-width: fit-content;
+}
+
+.nav-link._with-style {
+  transition: color 0.2s ease;
+  color: var(--color-text-primary);
+}
+
+.nav-link._with-style:hover {
+  color: var(--color-primary);
+}
+
+.nav-link._small {
+  font-size: 0.875rem;
+}
+
+.nav-link._with-icon {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+@media (max-width: 48rem) {
+  .nav-link._with-style {
+    font-size: 0.875rem;
+  }
+
+  .nav-link._small {
+    font-size: 0.75rem;
+  }
+}

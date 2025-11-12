@@ -1,0 +1,24 @@
+.contact-section__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 4rem;
+}
+
+.contact-section__map {
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-bg-secondary);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+@media (max-width: 64rem) {
+  .contact-section__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-section__map {
+    order: 1;
+  }
+}

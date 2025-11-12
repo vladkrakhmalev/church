@@ -1,0 +1,72 @@
+.hero-section {
+  padding: 0 1rem;
+  margin-top: 4rem;
+}
+
+.hero-section__wrapper {
+  max-width: 90rem;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  border-radius: 2rem;
+  padding: 10rem 2rem;
+  background-image: url("../../assets/church-hero.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+.hero-section__wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(0.2rem);
+  background: var(--color-bg-overlay);
+}
+
+.hero-section__content {
+  position: relative;
+  z-index: 2;
+  max-width: 35rem;
+}
+
+.hero-section__content .h1 {
+  margin-bottom: 1.5rem;
+}
+
+.hero-section__content .text {
+  color: var(--color-text-contrast);
+  margin-bottom: 2rem;
+}
+
+.hero-section__actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.hero-section__image {
+  object-fit: cover;
+}
+
+@media (max-width: 48rem) {
+  .hero-section {
+    margin-top: 3rem;
+    padding: 0;
+  }
+
+  .hero-section__wrapper {
+    border-radius: 0;
+    padding: 7rem 0;
+  }
+
+  .hero-section__content {
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .hero-section__actions {
+    flex-direction: column;
+    align-items: center;
+  }
+}

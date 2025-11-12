@@ -1,0 +1,1 @@
+export { scrollToAnchor } from "./scrollToAnchor";

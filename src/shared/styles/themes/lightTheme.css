@@ -1,0 +1,23 @@
+:root {
+  /* Primary colors */
+  --color-primary: #ffaf36;
+
+  /* Text colors */
+  --color-text-primary: #333;
+  --color-text-secondary: #6b6b6b;
+  --color-text-contrast: #ffffff;
+
+  /* Background colors */
+  --color-bg-primary: #fff6ec;
+  --color-bg-primary-gradient: linear-gradient(
+    to bottom,
+    #fff6ec30 0%,
+    #fff6ecbb 100%
+  );
+  --color-bg-secondary: #fff;
+  --color-bg-glassy: #fff6ec30;
+  --color-bg-overlay: linear-gradient(to right, #000000a0 0%, transparent 100%);
+
+  /* Border colors */
+  --color-border-primary: #e8e3db;
+}

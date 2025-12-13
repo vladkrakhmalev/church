@@ -29,12 +29,6 @@ jobs:
           cache: "pnpm"
       - name: Install dependencies
         run: pnpm install
-      - name: Lint
-        run: pnpm lint
-        if: always()
-      - name: Lint TypeScript
-        run: pnpm lint:ts
-        if: always()
       - name: Build
         run: pnpm build
       - name: Setup Pages

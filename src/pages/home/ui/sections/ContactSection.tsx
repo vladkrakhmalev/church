@@ -4,6 +4,7 @@ import { NavLink } from "@shared/ui/nav-link";
 
 import "./ContactSection.css";
 import { Transition } from "@shared/ui/transition";
+import { CONTACTS } from "@shared/config/contacts";
 
 export const ContactSection = (): JSX.Element => (
   <section className="section" id="contacts">
@@ -28,32 +29,26 @@ export const ContactSection = (): JSX.Element => (
         </Transition>
 
         <Transition isChildren>
-          <NavLink href="https://yandex.ru/maps/-/CLGhjN62" icon="sr-marker">
-            г. Архангельск, ул. Минская, д. 9
+          <NavLink href={CONTACTS.place.value} icon="sr-marker">
+            {CONTACTS.place.title}
           </NavLink>
         </Transition>
 
         <Transition isChildren>
-          <NavLink href="tel:+78182000000" icon="sr-phone-call">
-            +7 (8182) 00-00-00
+          <NavLink href={CONTACTS.tel.value} icon="sr-phone-call">
+            {CONTACTS.tel.title}
           </NavLink>
         </Transition>
 
         <Transition isChildren>
-          <NavLink href="https://t.me/baptistarhangelsk" icon="brands-telegram">
-            @baptistarhangelsk
+          <NavLink href={CONTACTS.tg.value} icon="brands-telegram">
+            {CONTACTS.tg.title}
           </NavLink>
         </Transition>
 
         <Transition isChildren>
-          <NavLink href="https://t.me/baptistarhangelsk" icon="brands-telegram">
-            @baptistarhangelsk
-          </NavLink>
-        </Transition>
-
-        <Transition isChildren>
-          <NavLink href="mailto:info@baptistarhangelsk.ru" icon="sr-envelope">
-            info@baptistarhangelsk.ru
+          <NavLink href={CONTACTS.mail.value} icon="sr-envelope">
+            {CONTACTS.mail.title}
           </NavLink>
         </Transition>
       </Transition>

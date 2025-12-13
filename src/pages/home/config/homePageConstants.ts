@@ -80,6 +80,13 @@ export const SCHEDULE_ITEMS: TScheduleItem[] = [
 
 export const FAITH_CARDS: TFaithCard[] = [
   {
+    id: "god",
+    title: "Бог",
+    description:
+      "Мы верим в триединого Бога — Творца всей вселенноой. Он свят, справедлив и милостив, и всё существует по Его воле.",
+    iconName: "sr-sparkles",
+  },
+  {
     id: "bible",
     title: "Библия",
     description:
@@ -97,15 +104,8 @@ export const FAITH_CARDS: TFaithCard[] = [
     id: "salvation",
     title: "Спасение",
     description:
-      "Спасение — это дар Божьей благодати через веру в Иисуса Христа, доступный каждому человеку.",
+      "Спасение от греха — дар Божьей благодати через веру в Иисуса Христа, доступный каждому человеку.",
     iconName: "sr-life",
-  },
-  {
-    id: "love",
-    title: "Любовь",
-    description:
-      "Любовь к Богу и ближнему — главная заповедь, определяющая всю нашу жизнь и служение.",
-    iconName: "sr-heart",
   },
   {
     id: "church",
@@ -115,11 +115,11 @@ export const FAITH_CARDS: TFaithCard[] = [
     iconName: "sr-church",
   },
   {
-    id: "fellowship",
-    title: "Общение",
+    id: "holy",
+    title: "Освящение",
     description:
-      "Общение и единство верующих — важная часть христианской жизни и роста в вере.",
-    iconName: "sr-users-alt",
+      "Мы стремимся жить так, как учит Библия: поступать правильно в повседневной жизни.",
+    iconName: "sr-heart",
   },
 ];
 

@@ -23,7 +23,7 @@ export const ScheduleSection = (): JSX.Element => {
           <div className="schedule-section__header">
             <h2 className="h2">Расписание собраний</h2>
             <p className="text">
-              Приглашаем вас присоединиться к нашим богослужениям и мероприятиям
+              Присоединяйтесь к нашим собраниям. <br /> Вход свободный.
             </p>
           </div>
         </Transition>
@@ -35,7 +35,7 @@ export const ScheduleSection = (): JSX.Element => {
               isChildren
               className="schedule-section__card"
             >
-              <Slider
+              {/* <Slider
                 options={{ loop: true }}
                 slidesContent={item.images}
                 shouldShowDots
@@ -43,7 +43,7 @@ export const ScheduleSection = (): JSX.Element => {
                 slideClassName="schedule-section__slide"
                 renderKey={(image) => image.id}
                 renderSlide={renderSlide}
-              />
+              /> */}
 
               <div className="schedule-section__card-content">
                 <p className="schedule-section__card-time">

@@ -12,16 +12,14 @@ export const HeroSection = (): JSX.Element => (
         <div className="container">
           <Transition isOpacity className="hero-section__content">
             <Transition isChildren>
-              <h1 className="h1">
-                Добро пожаловать в Баптистскую Церковь г. Архангельска
-              </h1>
+              <h1 className="h1">Добро пожаловать в церковь в Архангельске</h1>
             </Transition>
 
             <Transition isChildren>
               <p className="text">
-                Мы — община верующих людей, объединённых любовью к Богу и
-                ближним. Приглашаем вас присоединиться к нашим богослужениям и
-                узнать больше о вере
+                Мы — община верующих людей, которые стремяться возрастать в
+                любови к Богу и ближним. Приглашаем вас присоединиться к нашим
+                богослужениям.
               </p>
             </Transition>
 

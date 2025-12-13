@@ -6,6 +6,8 @@ import "./Logo.css";
 export const Logo = (): JSX.Element => (
   <NavLink href="#hero-section" className="logo">
     <Icon name="sr-church" className="logo__icon" />
-    <span className="logo__text">Баптистская Церковь г. Архангельска</span>
+    <span className="logo__text">
+      Церковь ЕХБ <br /> г. Архангельска
+    </span>
   </NavLink>
 );

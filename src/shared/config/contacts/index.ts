@@ -1,0 +1,1 @@
+export { CONTACTS } from "./contactsConfig";

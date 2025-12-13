@@ -6,6 +6,7 @@ import { NavLink } from "@shared/ui/nav-link";
 import { Transition } from "@shared/ui/transition";
 
 import "./Footer.css";
+import { CONTACTS } from "@shared/config/contacts";
 
 export const Footer = (): JSX.Element => (
   <footer className="container">
@@ -30,16 +31,12 @@ export const Footer = (): JSX.Element => (
       <div className="column _smaller footer__column">
         <h4 className="h4">Контакты</h4>
 
-        <NavLink
-          href="https://yandex.ru/maps/-/CLGhjN62"
-          size="small"
-          icon="sr-marker"
-        >
-          г. Архангельск, ул. Минская, д. 9
+        <NavLink href={CONTACTS.place.value} size="small" icon="sr-marker">
+          {CONTACTS.place.title}
         </NavLink>
 
-        <NavLink href="tel:+78182000000" size="small" icon="sr-phone-call">
-          +7 (8182) 00-00-00
+        <NavLink href={CONTACTS.tel.value} size="small" icon="sr-phone-call">
+          {CONTACTS.tel.title}
         </NavLink>
       </div>
     </Transition>

@@ -21,9 +21,14 @@ export const FaithSection = (): JSX.Element => (
         </div>
 
         {/* TODO: Добавить ссылку на страницу с подробным учением */}
-        {/* <Button icon="rr-arrow-up-right-from-square" variant="primary" href="">
+        <Button
+          icon="rr-arrow-up-right-from-square"
+          variant="primary"
+          href="https://baptist.org.ru/faith/verouchenie"
+          shouldOpenInNewTab
+        >
           Подробнее о нашем учении
-        </Button> */}
+        </Button>
       </Transition>
 
       <Transition isOpacity className="faith-section__cards">

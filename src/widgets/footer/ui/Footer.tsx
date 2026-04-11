@@ -14,7 +14,7 @@ export const Footer = (): JSX.Element => (
       <div id="footer-info-column" className="column _smaller footer__column">
         <Logo />
         <p className="text _smaller">
-          Местная религиозная организация - церковь евангельских христиан -
+          Местная религиозная организация церковь евангельских христиан -
           баптистов г. Архангельска
         </p>
       </div>

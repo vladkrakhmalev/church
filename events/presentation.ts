@@ -1,4 +1,3 @@
-import { CONTACTS } from "../src/shared/config/contacts/contactsConfig";
 import churchMark from "../public/icon.svg?raw";
 
 const slideDuration = 15_000;
@@ -12,10 +11,14 @@ const churchClock = new Intl.DateTimeFormat("en-GB", {
   hourCycle: "h23",
 });
 
+type GroupPlace = string | { name: string; when: string };
+type EventItem = string | { title: string; details: string };
+
 type EventsContent = {
   period: string;
-  groups: { schedule: string; places: string[] };
-  dates: { date: string; items: string[] }[];
+  groups: { schedule?: string; places: GroupPlace[] };
+  dates: { date: string; items: EventItem[] }[];
+  venueNote?: string;
 };
 
 function get<T extends HTMLElement = HTMLElement>(id: string): T {
@@ -24,16 +27,29 @@ function get<T extends HTMLElement = HTMLElement>(id: string): T {
   return element as T;
 }
 
-function listItem(text: string) {
-  const item = document.createElement("li");
-  item.textContent = text;
-  return item;
+function textElement(tag: "li" | "span", content: string, className = "") {
+  const element = document.createElement(tag);
+  element.textContent = content;
+  if (className) element.className = className;
+  return element;
 }
 
-function renderContent({ period, groups, dates }: EventsContent) {
+function renderContent({ period, groups, dates, venueNote }: EventsContent) {
   get("period").textContent = period;
-  get("groups-schedule").textContent = groups.schedule;
-  get("groups-places").replaceChildren(...groups.places.map(listItem));
+  const groupSchedule = get("groups-schedule");
+  groupSchedule.textContent = groups.schedule ?? "";
+  groupSchedule.hidden = !groups.schedule;
+  get("groups-places").replaceChildren(
+    ...groups.places.map((place) => {
+      if (typeof place === "string") return textElement("li", place);
+      const item = document.createElement("li");
+      item.append(
+        textElement("span", place.name),
+        textElement("span", place.when, "group-time")
+      );
+      return item;
+    })
+  );
 
   const dateFormat = new Intl.DateTimeFormat("ru", {
     day: "numeric",
@@ -46,18 +62,26 @@ function renderContent({ period, groups, dates }: EventsContent) {
       const day = document.createElement("time");
       const list = document.createElement("ul");
       row.className = "date-row";
+      day.className = "event-date";
       day.dateTime = date;
       day.textContent = dateFormat.format(new Date(date));
       list.setAttribute("role", "list");
-      list.append(...items.map(listItem));
+      list.append(
+        ...items.map((event) => {
+          if (typeof event === "string") return textElement("li", event);
+          const item = textElement("li", event.title);
+          item.append(" ", textElement("span", event.details, "event-details"));
+          return item;
+        })
+      );
       row.append(day, list);
       return row;
     })
   );
 
-  const telegram = get<HTMLAnchorElement>("telegram-link");
-  telegram.href = CONTACTS.tg.value;
-  telegram.textContent = CONTACTS.tg.title;
+  const venue = get("venue-note");
+  venue.textContent = venueNote ?? "";
+  venue.hidden = !venueNote;
 }
 
 function secondsToService(now: number) {
@@ -74,7 +98,6 @@ function startPresentation() {
   const slides = Array.from(document.querySelectorAll<HTMLElement>(".slide"));
   const countdown = get("countdown");
   const timer = get("timer");
-  const slideNumber = get("slide-number");
   const controls = get("controls");
   const pause = get("pause");
   const fullscreen = get("fullscreen");
@@ -90,7 +113,6 @@ function startPresentation() {
       slide.toggleAttribute("inert", position !== slideIndex);
     });
     nextSlideAt = now + slideDuration;
-    slideNumber.textContent = `${slideIndex + 1} / ${slides.length}`;
   }
 
   function tick() {

@@ -11,12 +11,11 @@
   <body>
     <main class="presentation" aria-label="Церковные объявления">
       <div class="deck">
-        <header class="masthead">
+        <header>
           <div class="brand">
             <img id="brand-mark" alt="" width="40" height="40" />
             <div><strong>Церковь ЕХБ</strong><span>г. Архангельска</span></div>
           </div>
-          <p id="period" class="period"></p>
         </header>
 
         <div class="stage">
@@ -41,40 +40,30 @@
                 <h1 id="groups-title">Малые группы</h1>
                 <p id="groups-schedule" class="groups-schedule"></p>
                 <ul id="groups-places" class="groups-places" role="list"></ul>
-                <p class="note">
-                  Точный день и место уточняйте у ведущих групп.
-                </p>
               </section>
 
               <section class="slide" aria-labelledby="dates-title" inert>
-                <h1 id="dates-title">Ближайшие события</h1>
+                <div class="events-heading">
+                  <h1 id="dates-title">Ближайшие события</h1>
+                  <p id="period" class="period"></p>
+                </div>
                 <div id="event-dates" class="dates"></div>
+                <p id="venue-note" class="venue-note" hidden></p>
               </section>
 
               <section class="slide" aria-labelledby="telegram-title" inert>
                 <h1 id="telegram-title">Церковь в Telegram</h1>
-                <div class="telegram">
-                  <div>
-                    <p>Связаться с&nbsp;церковью</p>
-                    <a id="telegram-link" class="telegram-link"></a>
-                  </div>
-                  <img
-                    class="qr"
-                    src="./telegram-qr.png"
-                    alt="QR-код для связи с церковью в Telegram"
-                    width="330"
-                    height="330"
-                  />
-                </div>
+                <img
+                  class="qr"
+                  src="./telegram-qr.png"
+                  alt="QR-код для связи с церковью в Telegram"
+                  width="330"
+                  height="330"
+                />
               </section>
             </div>
           </div>
         </div>
-
-        <footer class="deck-footer">
-          <span>arhchurch.ru</span>
-          <span id="slide-number"></span>
-        </footer>
       </div>
     </main>
 

@@ -25,12 +25,22 @@ pnpm dlx wrangler@4.169.0 deploy -c events/wrangler.toml \
 {
   "period": "Месяц и год",
   "groups": {
-    "schedule": "Дни и время встреч",
-    "places": ["Название группы"]
+    "places": [{ "name": "Название группы", "when": "Четверг · 19:00–21:00" }]
   },
-  "dates": [{ "date": "2027-01-10", "items": ["Название события"] }]
+  "dates": [
+    {
+      "date": "2027-01-10",
+      "items": [
+        "Название события",
+        { "title": "Другое событие", "details": "15:00 · Место проведения" }
+      ]
+    }
+  ],
+  "venueNote": "Остальные события — в здании церкви."
 }
 ```
+
+Поле `period` отображается на слайде событий. Поле `venueNote` можно опустить. Если у всех групп одно расписание, можно указать `groups.schedule` и передать в `groups.places` список названий.
 
 Чтобы обновить объявления на работающем маршруте, загрузите JSON в секрет Worker.
 
@@ -39,7 +49,7 @@ pnpm dlx wrangler@4.169.0 secret put EVENTS_CONTENT -c events/wrangler.toml \
   < events/content.local.json
 ```
 
-Ссылка на Telegram берётся из контактов сайта. При её изменении обновите QR-код в `events/telegram-qr.png`.
+Если изменится адрес Telegram, обновите QR-код в `events/telegram-qr.png`.
 
 ## Показ и скачивание
 

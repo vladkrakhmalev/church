@@ -42,25 +42,17 @@ ul {
 
 .deck {
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto 1fr;
   min-height: 100%;
   padding: 3.3cqw 5cqw 2.6cqw;
-}
-
-.masthead,
-.deck-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  color: var(--color-text-secondary);
-  font-size: 1.3cqw;
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: 0.95cqw;
+  color: var(--color-text-secondary);
+  font-size: 1.3cqw;
 }
 
 .brand img {
@@ -77,10 +69,6 @@ ul {
 .brand span {
   display: block;
   margin-top: 0.15em;
-}
-
-.period {
-  text-align: right;
 }
 
 .stage {
@@ -171,14 +159,10 @@ ul {
   text-wrap: balance;
 }
 
-.groups-schedule,
-.telegram {
-  font-size: 2.1cqw;
-}
-
-.groups-schedule,
-.note {
+.groups-schedule {
+  margin-bottom: 1cqw;
   color: var(--color-text-secondary);
+  font-size: 2.1cqw;
 }
 
 .groups-places,
@@ -189,46 +173,71 @@ ul {
 }
 
 .groups-places {
-  gap: 0.65cqw;
-  margin-block: 1.1cqw 1.4cqw;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 1.4cqw 2.5cqw;
   font-size: 2.45cqw;
   font-weight: 650;
 }
 
-.note {
-  font-size: 1.4cqw;
+.groups-places li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+}
+
+.group-time {
+  color: var(--color-text-primary);
+  font-size: 2.05cqw;
+  font-weight: 500;
+}
+
+.events-heading {
+  margin-bottom: 1.45cqw;
+}
+
+.events-heading h1 {
+  margin-bottom: 0.45cqw;
+}
+
+.period,
+.venue-note {
+  color: var(--color-text-secondary);
+  font-size: 1.55cqw;
+}
+
+.venue-note {
+  margin-top: 1.3cqw;
 }
 
 .dates {
   display: grid;
-  gap: 1.65cqw;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 1.1cqw 2.2cqw;
 }
 
 .date-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   align-items: baseline;
-  gap: 1.6cqw;
 }
 
-.date-row time {
-  grid-column: 2;
-  grid-row: 1;
-  color: var(--color-text-secondary);
-  font-size: 1.28cqw;
+.event-date {
+  color: #664422;
+  font-size: 2.05cqw;
+  font-weight: 650;
   white-space: nowrap;
 }
 
 .date-row ul {
-  grid-column: 1;
-  grid-row: 1;
-  gap: 0.6cqw;
+  gap: 0.4cqw;
 }
 
 .date-row li {
   position: relative;
   padding-inline-start: 0.9em;
-  font-size: 2.28cqw;
+  font-size: 2.25cqw;
   font-weight: 700;
   line-height: 1.24;
   text-wrap: pretty;
@@ -245,26 +254,18 @@ ul {
   content: "";
 }
 
-.telegram {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2.25cqw;
-}
-
-.telegram-link {
+.event-details {
   display: inline-block;
-  margin-top: 0.35em;
-  color: inherit;
-  font-weight: 650;
-  text-decoration-color: #ad5c00;
-  text-underline-offset: 0.2em;
+  margin-inline-start: 0.4em;
+  color: #664422;
+  font-size: 0.9em;
+  font-weight: 550;
+  white-space: nowrap;
 }
 
 .qr {
   display: block;
-  flex: none;
-  width: 20cqw;
+  width: 22cqw;
   height: auto;
 }
 
@@ -326,13 +327,9 @@ ul {
     padding: 1.5rem 6cqw;
   }
 
-  .masthead,
-  .deck-footer {
-    font-size: 0.85rem;
-  }
-
   .brand {
     gap: 0.6rem;
+    font-size: 0.85rem;
   }
 
   .brand img {
@@ -351,7 +348,7 @@ ul {
   }
 
   .stage:has(.countdown:not([inert])) {
-    grid-template-rows: 7.5rem auto;
+    grid-template-rows: clamp(5rem, 23cqw, 7.5rem) auto;
     row-gap: 1rem;
   }
 
@@ -383,27 +380,44 @@ ul {
     text-wrap: wrap;
   }
 
-  .groups-schedule,
-  .telegram {
+  .groups-schedule {
+    margin-bottom: 0.65rem;
     font-size: clamp(1rem, 3.5cqw, 1.6rem);
   }
 
   .groups-places {
-    gap: 0.45rem;
-    margin-block: 0.65rem 0.8rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.7rem;
     font-size: clamp(1.1rem, 4.1cqw, 2rem);
   }
 
-  .note {
-    font-size: 0.875rem;
+  .groups-places li {
+    row-gap: 0.1rem;
+  }
+
+  .group-time {
+    font-size: clamp(0.95rem, 3.7cqw, 1.4rem);
+  }
+
+  .events-heading {
+    margin-bottom: 0.85rem;
+  }
+
+  .events-heading h1 {
+    margin-bottom: 0.35rem;
+  }
+
+  .period,
+  .venue-note {
+    font-size: clamp(0.875rem, 3.5cqw, 1.1rem);
+  }
+
+  .venue-note {
+    margin-top: 0.8rem;
   }
 
   .dates {
-    gap: 0.95rem;
-  }
-
-  .date-row {
-    gap: 0.6rem;
+    gap: 0.75rem 0.8rem;
   }
 
   .date-row ul {
@@ -414,18 +428,35 @@ ul {
     font-size: clamp(1rem, 4.4cqw, 1.75rem);
   }
 
-  .date-row time {
-    font-size: clamp(0.75rem, 2.8cqw, 1rem);
+  .event-date {
+    font-size: clamp(0.925rem, 3.8cqw, 1.3rem);
   }
 
-  .telegram {
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 1rem 1.5rem;
+  .event-details {
+    margin-inline-start: 0;
   }
 
   .qr {
-    width: clamp(9rem, 33cqw, 16rem);
+    width: clamp(10rem, 48cqw, 17rem);
+  }
+}
+
+@media (orientation: portrait) and (max-height: 40rem) {
+  .deck {
+    padding-block: 0.75rem;
+  }
+
+  .stage,
+  .stage:has(.countdown:not([inert])) {
+    padding-block: 0.5rem;
+  }
+
+  .stage:has(.countdown:not([inert])) {
+    row-gap: 0.65rem;
+  }
+
+  .dates {
+    row-gap: 0.55rem;
   }
 }
 

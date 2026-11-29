@@ -7,6 +7,7 @@ import { Transition } from "@shared/ui/transition";
 
 import "./Footer.css";
 import { CONTACTS } from "@shared/config/contacts";
+import { trackMetrikaEvent } from "@shared/lib/analytics/metrika";
 
 export const Footer = (): JSX.Element => (
   <footer className="container">
@@ -31,11 +32,21 @@ export const Footer = (): JSX.Element => (
       <div className="column _smaller footer__column">
         <h4 className="h4">Контакты</h4>
 
-        <NavLink href={CONTACTS.place.value} size="small" icon="sr-marker">
+        <NavLink
+          href={CONTACTS.place.value}
+          size="small"
+          icon="sr-marker"
+          onClick={() => trackMetrikaEvent({ Контакт: "Карта" })}
+        >
           {CONTACTS.place.title}
         </NavLink>
 
-        <NavLink href={CONTACTS.tel.value} size="small" icon="sr-phone-call">
+        <NavLink
+          href={CONTACTS.tel.value}
+          size="small"
+          icon="sr-phone-call"
+          onClick={() => trackMetrikaEvent({ Контакт: "Телефон" })}
+        >
           {CONTACTS.tel.title}
         </NavLink>
       </div>

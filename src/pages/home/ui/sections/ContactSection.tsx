@@ -5,6 +5,7 @@ import { NavLink } from "@shared/ui/nav-link";
 import "./ContactSection.css";
 import { Transition } from "@shared/ui/transition";
 import { CONTACTS } from "@shared/config/contacts";
+import { trackMetrikaEvent } from "@shared/lib/analytics/metrika";
 
 export const ContactSection = (): JSX.Element => (
   <section className="section" id="contacts">
@@ -29,25 +30,41 @@ export const ContactSection = (): JSX.Element => (
         </Transition>
 
         <Transition isChildren>
-          <NavLink href={CONTACTS.place.value} icon="sr-marker">
+          <NavLink
+            href={CONTACTS.place.value}
+            icon="sr-marker"
+            onClick={() => trackMetrikaEvent({ Контакт: "Карта" })}
+          >
             {CONTACTS.place.title}
           </NavLink>
         </Transition>
 
         <Transition isChildren>
-          <NavLink href={CONTACTS.tel.value} icon="sr-phone-call">
+          <NavLink
+            href={CONTACTS.tel.value}
+            icon="sr-phone-call"
+            onClick={() => trackMetrikaEvent({ Контакт: "Телефон" })}
+          >
             {CONTACTS.tel.title}
           </NavLink>
         </Transition>
 
         <Transition isChildren>
-          <NavLink href={CONTACTS.tg.value} icon="brands-telegram">
+          <NavLink
+            href={CONTACTS.tg.value}
+            icon="brands-telegram"
+            onClick={() => trackMetrikaEvent({ Контакт: "Telegram" })}
+          >
             {CONTACTS.tg.title}
           </NavLink>
         </Transition>
 
         <Transition isChildren>
-          <NavLink href={CONTACTS.mail.value} icon="sr-envelope">
+          <NavLink
+            href={CONTACTS.mail.value}
+            icon="sr-envelope"
+            onClick={() => trackMetrikaEvent({ Контакт: "Email" })}
+          >
             {CONTACTS.mail.title}
           </NavLink>
         </Transition>

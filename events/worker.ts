@@ -45,6 +45,15 @@ export default {
     if (url.pathname !== root && !url.pathname.startsWith(`${root}/`)) {
       return fetch(request);
     }
+    if (url.pathname === root) {
+      // Challenge under /events/ so browsers scope cached credentials to this directory.
+      return privateResponse(
+        new Response(null, {
+          status: 308,
+          headers: { Location: `${root}/${url.search}` },
+        })
+      );
+    }
     const {
       EVENTS_USERNAME: username,
       EVENTS_PASSWORD: password,
@@ -80,7 +89,7 @@ export default {
       );
     }
 
-    url.pathname = path === "" || path === "/" ? "/index.html" : path;
+    url.pathname = path === "/" ? "/index.html" : path;
     return privateResponse(
       await env.ASSETS.fetch(new Request(url, { method }))
     );

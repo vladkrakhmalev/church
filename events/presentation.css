@@ -1,0 +1,388 @@
+@import "../src/shared/styles/themes/lightTheme.css";
+@import "../src/shared/styles/fonts.css";
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  margin: 0;
+  background: #24211d;
+  color: var(--color-text-primary);
+  font:
+    400 1rem / 1.4 system-ui,
+    sans-serif;
+}
+
+h1,
+p,
+ul {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid #ad5c00;
+  outline-offset: 4px;
+}
+
+.presentation {
+  width: min(100%, 177.7778dvh);
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+  background: var(--color-bg-primary);
+  --rule: #dbd3c8;
+}
+
+.deck {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100%;
+  padding: 3.15cqw 5cqw 2.5cqw;
+}
+
+.masthead,
+.deck-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--color-text-secondary);
+  font-size: 1.3cqw;
+}
+
+.masthead {
+  padding-bottom: 1.7cqw;
+  border-bottom: 1px solid var(--rule);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.95cqw;
+}
+
+.brand img {
+  width: 3.25cqw;
+  height: auto;
+}
+
+.brand strong {
+  display: block;
+  color: var(--color-text-primary);
+  font: 600 1.3cqw / 1.3 var(--font-primary);
+}
+
+.brand span {
+  display: block;
+  margin-top: 0.15em;
+}
+
+.period {
+  font-weight: 600;
+  text-align: right;
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: 3.75cqw;
+  padding-block: 2.5cqw;
+}
+
+.stage:has(.countdown:not([hidden])) {
+  grid-template-columns: 29cqw minmax(0, 1fr);
+}
+
+.countdown {
+  align-self: center;
+  padding-block: 1.45cqw;
+  border-right: 1px solid var(--rule);
+  font-size: 1.65cqw;
+  font-weight: 600;
+}
+
+.countdown::before {
+  display: block;
+  width: 3.75cqw;
+  height: 0.4cqw;
+  margin-bottom: 1.45cqw;
+  background: var(--color-primary);
+  content: "";
+}
+
+#timer {
+  margin-block: 0.1em 0.12em;
+  font: 600 6cqw / 1.15 var(--font-primary);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+
+.countdown-service,
+.note {
+  color: var(--color-text-secondary);
+  font-size: 1.45cqw;
+  font-weight: 400;
+}
+
+.slide {
+  --heading-size: 4.5cqw;
+  --body-size: 2.45cqw;
+  --row-space: 1.05cqw;
+  width: min(100%, 79cqw);
+}
+
+.stage:has(.countdown:not([hidden])) .slide {
+  --heading-size: 3.1cqw;
+  --body-size: 1.85cqw;
+  --row-space: 0.85cqw;
+}
+
+.slide h1 {
+  margin-bottom: 1.85cqw;
+  font: 600 var(--heading-size) / 1.15 var(--font-primary);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.groups-schedule {
+  margin-bottom: 1.15cqw;
+  font-size: var(--body-size);
+}
+
+.groups-places {
+  padding: 0;
+  list-style: none;
+}
+
+.groups-places li,
+.date-row {
+  padding-block: var(--row-space);
+  border-top: 1px solid var(--rule);
+  font-size: var(--body-size);
+}
+
+.groups-places li,
+.date-row time {
+  font-weight: 650;
+}
+
+.note {
+  margin-top: 0.7cqw;
+}
+
+.date-row {
+  display: grid;
+  grid-template-columns: 7.25em minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.45em 0.85em;
+}
+
+.date-row ul {
+  display: grid;
+  gap: 0.12em;
+  padding: 0;
+  list-style: none;
+}
+
+.date-row li {
+  text-wrap: pretty;
+}
+
+.telegram {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.25cqw;
+  font-size: var(--body-size);
+}
+
+.telegram-link {
+  display: inline-block;
+  margin-top: 0.35em;
+  color: inherit;
+  font-weight: 650;
+  text-decoration-color: #ad5c00;
+  text-underline-offset: 0.2em;
+}
+
+.qr {
+  display: block;
+  width: 22cqw;
+  height: auto;
+  border: 1px solid var(--rule);
+}
+
+.stage:has(.countdown:not([hidden])) .qr {
+  width: 16cqw;
+}
+
+.deck-footer {
+  align-items: baseline;
+  padding-top: 1.35cqw;
+  border-top: 1px solid var(--rule);
+}
+
+.controls {
+  position: fixed;
+  right: max(0.75rem, env(safe-area-inset-right));
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.3rem;
+  max-width: calc(100% - 1.5rem);
+  padding: 0.35rem;
+  border-radius: 0.6rem;
+  background: #24211d;
+  transition: opacity 150ms ease;
+}
+
+.controls:not(.visible):not(:hover):not(:has(:focus-visible)) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.controls button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding-inline: 0.65rem;
+  border: 0;
+  border-radius: 0.35rem;
+  background: #3a342e;
+  color: var(--color-bg-primary);
+  font:
+    600 0.85rem / 1.2 system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+
+.controls button:hover {
+  background: #52493f;
+}
+
+.controls button:focus-visible {
+  outline-color: var(--color-primary);
+}
+
+.controls .arrow {
+  font-size: 1.25rem;
+}
+
+@media (orientation: portrait) {
+  .presentation {
+    width: 100%;
+    min-height: 100dvh;
+    aspect-ratio: auto;
+    display: grid;
+  }
+
+  .deck {
+    padding: 1.5rem 6cqw 2rem;
+  }
+
+  .masthead,
+  .deck-footer {
+    font-size: 0.85rem;
+  }
+
+  .masthead {
+    padding-bottom: 1rem;
+  }
+
+  .brand {
+    gap: 0.6rem;
+  }
+
+  .brand img {
+    width: 2rem;
+  }
+
+  .brand strong {
+    font-size: 0.8rem;
+  }
+
+  .stage,
+  .stage:has(.countdown:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+    padding-block: 1.75rem;
+  }
+
+  .countdown {
+    padding-block: 0 1.25rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 1rem;
+  }
+
+  .countdown::before {
+    width: 2.25rem;
+    height: 0.2rem;
+    margin-bottom: 0.65rem;
+  }
+
+  #timer {
+    font-size: clamp(2.75rem, 12cqw, 5rem);
+  }
+
+  .countdown-service,
+  .note {
+    font-size: 0.875rem;
+  }
+
+  .slide,
+  .stage:has(.countdown:not([hidden])) .slide {
+    --heading-size: clamp(1.55rem, 5.7cqw, 3rem);
+    --body-size: clamp(1rem, 3.5cqw, 1.6rem);
+    --row-space: 0.55rem;
+    width: 100%;
+  }
+
+  .slide h1 {
+    margin-bottom: 0.9rem;
+    text-wrap: wrap;
+  }
+
+  .groups-schedule,
+  .note {
+    margin-block: 0 0.65rem;
+  }
+
+  .note {
+    margin-top: 0.45rem;
+  }
+
+  .date-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
+
+  .telegram {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 1rem 1.5rem;
+  }
+
+  .qr,
+  .stage:has(.countdown:not([hidden])) .qr {
+    width: clamp(9rem, 32cqw, 16rem);
+  }
+
+  .deck-footer {
+    padding-top: 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .controls {
+    transition: none;
+  }
+}

@@ -1,0 +1,51 @@
+# Презентация `/events`
+
+Cloudflare Worker обслуживает `/events` и `/events/` на `https://arhchurch.ru`. Он проверяет Basic Auth для страницы, объявлений и ресурсов. Публичный сайт собирается отдельно и публикуется через GitHub Pages.
+
+## Первый деплой
+
+Понадобятся Node.js 22.12+, доступ к Cloudflare Workers и проксируемая DNS-запись `arhchurch.ru` в зоне Cloudflare. Войдите в Wrangler через `pnpm dlx wrangler@4.169.0 login` или используйте API-токен Cloudflare с правами на Worker и маршрут.
+
+Подготовьте локальный файл `events/.dev.vars.json`. Задайте `EVENTS_USERNAME` без двоеточия, `EVENTS_PASSWORD` и `EVENTS_CONTENT`. Значение `EVENTS_CONTENT` — строка с JSON объявлений. Этот файл исключён из Git. Для первого деплоя из корня репозитория выполните команды ниже.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm build:events
+pnpm dlx wrangler@4.169.0 deploy -c events/wrangler.toml \
+  --secrets-file events/.dev.vars.json
+```
+
+Для следующих деплоев кода достаточно сборки и `deploy` с тем же файлом конфигурации Wrangler. Привязанные к Worker секреты сохраняются.
+
+## Обновление объявлений
+
+Сохраните JSON по следующей схеме в `events/content.local.json`. Указывайте даты в формате `ГГГГ-ММ-ДД` в порядке показа.
+
+```json
+{
+  "period": "Месяц и год",
+  "groups": {
+    "schedule": "Дни и время встреч",
+    "places": ["Название группы"]
+  },
+  "dates": [{ "date": "2027-01-10", "items": ["Название события"] }]
+}
+```
+
+Чтобы обновить объявления на работающем маршруте, загрузите JSON в секрет Worker.
+
+```sh
+pnpm dlx wrangler@4.169.0 secret put EVENTS_CONTENT -c events/wrangler.toml \
+  < events/content.local.json
+```
+
+Ссылка на Telegram берётся из контактов сайта. При её изменении обновите QR-код в `events/telegram-qr.png`.
+
+## Локальная проверка
+
+Создайте `events/.dev.vars` в формате dotenv с тестовыми `EVENTS_USERNAME` и `EVENTS_PASSWORD` и содержимым `EVENTS_CONTENT` в виде однострочного JSON в одинарных кавычках. После сборки запустите Wrangler и откройте `http://localhost:8787/events`.
+
+```sh
+pnpm build:events
+pnpm dlx wrangler@4.169.0 dev -c events/wrangler.toml
+```

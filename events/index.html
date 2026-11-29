@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fff6ec" />
+    <link rel="icon" href="../public/icon.svg" />
+    <link rel="stylesheet" href="./presentation.css" />
+    <title>Объявления · Церковь ЕХБ Архангельска</title>
+  </head>
+  <body>
+    <main class="presentation" aria-label="Церковные объявления">
+      <div class="deck">
+        <header class="masthead">
+          <div class="brand">
+            <img src="../public/icon.svg" alt="" width="40" height="40" />
+            <div><strong>Церковь ЕХБ</strong><span>г. Архангельска</span></div>
+          </div>
+          <p id="period" class="period"></p>
+        </header>
+
+        <div class="stage">
+          <aside
+            id="countdown"
+            class="countdown"
+            aria-labelledby="countdown-label"
+            hidden
+          >
+            <p id="countdown-label">До начала собрания</p>
+            <p id="timer" role="timer" aria-labelledby="countdown-label">
+              15:00
+            </p>
+            <p class="countdown-service">Воскресное богослужение</p>
+          </aside>
+
+          <p id="status" role="status"></p>
+          <noscript>Включите JavaScript для показа объявлений.</noscript>
+
+          <section
+            class="slide"
+            data-duration="15000"
+            aria-labelledby="groups-title"
+            hidden
+          >
+            <h1 id="groups-title">Малые группы</h1>
+            <p id="groups-schedule" class="groups-schedule"></p>
+            <ul id="groups-places" class="groups-places" role="list"></ul>
+            <p class="note">Точный день и место уточняйте у ведущих групп.</p>
+          </section>
+
+          <section
+            class="slide"
+            data-duration="18000"
+            aria-labelledby="dates-title"
+            hidden
+          >
+            <h1 id="dates-title">Ближайшие события</h1>
+            <div id="event-dates" class="dates"></div>
+          </section>
+
+          <section
+            class="slide"
+            data-duration="15000"
+            aria-labelledby="telegram-title"
+            hidden
+          >
+            <h1 id="telegram-title">Церковь в Telegram</h1>
+            <div class="telegram">
+              <div>
+                <p>Связаться с&nbsp;церковью</p>
+                <a id="telegram-link" class="telegram-link"></a>
+              </div>
+              <img
+                class="qr"
+                src="./telegram-qr.png"
+                alt="QR-код для связи с церковью в Telegram"
+                width="330"
+                height="330"
+              />
+            </div>
+          </section>
+        </div>
+
+        <footer class="deck-footer">
+          <span>arhchurch.ru</span>
+          <span id="slide-number"></span>
+        </footer>
+      </div>
+    </main>
+
+    <nav id="controls" class="controls" aria-label="Управление показом" hidden>
+      <button
+        id="previous"
+        class="arrow"
+        type="button"
+        aria-label="Предыдущий слайд"
+        title="Предыдущий слайд (←)"
+      >
+        ←
+      </button>
+      <button
+        id="next"
+        class="arrow"
+        type="button"
+        aria-label="Следующий слайд"
+        title="Следующий слайд (→)"
+      >
+        →
+      </button>
+      <button id="pause" type="button" title="Пауза или продолжение (пробел)">
+        Пауза
+      </button>
+      <button id="restart" type="button" title="Запустить таймер заново (R)">
+        Сначала 15:00
+      </button>
+      <button id="end" type="button" title="Завершить отсчёт (S)">
+        Убрать таймер
+      </button>
+      <button id="fullscreen" type="button" title="Полноэкранный режим (F)">
+        На весь экран
+      </button>
+    </nav>
+    <script type="module" src="./presentation.ts"></script>
+  </body>
+</html>

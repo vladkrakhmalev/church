@@ -4,6 +4,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:events": "vite build events --base /events/",
     "start": "vite preview",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",

@@ -6,3 +6,4 @@ events/.wrangler/
 events/.dev.vars*
 events/.env*
 events/content.local.json
+events/arhchurch-events.local.html

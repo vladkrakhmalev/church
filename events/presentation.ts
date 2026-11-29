@@ -1,4 +1,16 @@
 import { CONTACTS } from "../src/shared/config/contacts/contactsConfig";
+import churchMark from "../public/icon.svg?raw";
+
+const slideDuration = 15_000;
+const serviceHour = 11;
+const churchClock = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Europe/Moscow",
+  weekday: "short",
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hourCycle: "h23",
+});
 
 type EventsContent = {
   period: string;
@@ -48,6 +60,16 @@ function renderContent({ period, groups, dates }: EventsContent) {
   telegram.textContent = CONTACTS.tg.title;
 }
 
+function secondsToService(now: number) {
+  const parts = Object.fromEntries(
+    churchClock.formatToParts(now).map(({ type, value }) => [type, value])
+  );
+  if (parts.weekday !== "Sun" || Number(parts.hour) !== serviceHour - 1) {
+    return null;
+  }
+  return (60 - Number(parts.minute)) * 60 - Number(parts.second);
+}
+
 function startPresentation() {
   const slides = Array.from(document.querySelectorAll<HTMLElement>(".slide"));
   const countdown = get("countdown");
@@ -56,49 +78,37 @@ function startPresentation() {
   const controls = get("controls");
   const pause = get("pause");
   const fullscreen = get("fullscreen");
-  const end = get("end");
-  const countdownDuration = 15 * 60 * 1000;
   let slideIndex = 0;
   let nextSlideAt = 0;
-  let countdownEndsAt = 0;
+  let lastClockSecond = -1;
   let paused = false;
   let hideControls: number;
 
-  function showSlide(index: number, now = Date.now()) {
+  function showSlide(index: number, now = performance.now()) {
     slideIndex = (index + slides.length) % slides.length;
     slides.forEach((slide, position) => {
-      slide.toggleAttribute("hidden", position !== slideIndex);
+      slide.toggleAttribute("inert", position !== slideIndex);
     });
-    nextSlideAt = now + Number(slides[slideIndex].dataset.duration);
+    nextSlideAt = now + slideDuration;
     slideNumber.textContent = `${slideIndex + 1} / ${slides.length}`;
   }
 
-  function startCountdown() {
-    countdownEndsAt = Date.now() + countdownDuration;
-    timer.textContent = "15:00";
-    countdown.hidden = false;
-    end.hidden = false;
-  }
-
-  function endCountdown() {
-    countdownEndsAt = 0;
-    countdown.hidden = true;
-    end.hidden = true;
-  }
-
   function tick() {
+    const slideTime = performance.now();
+    if (!paused && slideTime >= nextSlideAt)
+      showSlide(slideIndex + 1, slideTime);
+
     const now = Date.now();
-    if (!paused && now >= nextSlideAt) showSlide(slideIndex + 1, now);
-    if (!countdownEndsAt) return;
-    if (now >= countdownEndsAt) {
-      endCountdown();
-      return;
-    }
-    const remaining = Math.ceil((countdownEndsAt - now) / 1000);
+    const clockSecond = Math.floor(now / 1000);
+    if (clockSecond === lastClockSecond) return;
+    lastClockSecond = clockSecond;
+    const remaining = secondsToService(now);
+    countdown.toggleAttribute("inert", remaining === null);
+    if (remaining === null) return;
+
     const minutes = String(Math.floor(remaining / 60)).padStart(2, "0");
     const seconds = String(remaining % 60).padStart(2, "0");
-    const stamp = `${minutes}:${seconds}`;
-    if (timer.textContent !== stamp) timer.textContent = stamp;
+    timer.textContent = `${minutes}:${seconds}`;
   }
 
   function togglePause() {
@@ -131,8 +141,6 @@ function startPresentation() {
     previous: () => showSlide(slideIndex - 1),
     next: () => showSlide(slideIndex + 1),
     pause: togglePause,
-    restart: startCountdown,
-    end: endCountdown,
     fullscreen: toggleFullscreen,
   };
 
@@ -148,8 +156,6 @@ function startPresentation() {
     ArrowRight: buttons.next,
     Space: togglePause,
     KeyF: toggleFullscreen,
-    KeyR: startCountdown,
-    KeyS: endCountdown,
   };
 
   document.addEventListener("keydown", (event) => {
@@ -170,24 +176,26 @@ function startPresentation() {
   });
   window.addEventListener("pointermove", revealControls);
   window.addEventListener("pointerdown", revealControls);
+  document.addEventListener("visibilitychange", tick);
   fullscreen.hidden = !document.fullscreenEnabled;
   controls.hidden = false;
   showSlide(0);
-  startCountdown();
+  tick();
   revealControls();
   window.setInterval(tick, 100);
 }
 
-async function loadPresentation() {
+function loadPresentation() {
   const status = get("status");
-  status.textContent = "Загрузка объявлений…";
   try {
-    const response = await fetch(`${import.meta.env.BASE_URL}content.json`);
-    if (!response.ok)
-      throw new Error(`Failed to load announcements: ${response.status}`);
-    renderContent((await response.json()) as EventsContent);
-    startPresentation();
+    const iconUrl = `data:image/svg+xml,${encodeURIComponent(churchMark)}`;
+    get<HTMLLinkElement>("favicon").href = iconUrl;
+    get<HTMLImageElement>("brand-mark").src = iconUrl;
+    const content = JSON.parse(get("events-content").textContent ?? "null");
+    renderContent(content as EventsContent);
     status.hidden = true;
+    get("slides").hidden = false;
+    startPresentation();
   } catch {
     status.textContent =
       "Не удалось загрузить объявления. Обновите страницу, чтобы попробовать снова.";

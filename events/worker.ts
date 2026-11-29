@@ -1,3 +1,6 @@
+// eslint-disable-next-line import/extensions -- Module is shared with the Node export script.
+import { embedContent } from "./embed-content.mjs";
+
 type Env = {
   EVENTS_USERNAME?: string;
   EVENTS_PASSWORD?: string;
@@ -89,9 +92,21 @@ export default {
       );
     }
 
-    url.pathname = path === "/" ? "/index.html" : path;
-    return privateResponse(
-      await env.ASSETS.fetch(new Request(url, { method }))
-    );
+    const download = path === "/download";
+    url.pathname = path === "/" || download ? "/index.html" : path;
+    const asset = await env.ASSETS.fetch(new Request(url, { method }));
+    if (url.pathname !== "/index.html" || !asset.ok)
+      return privateResponse(asset);
+
+    const headers = new Headers({ "Content-Type": "text/html; charset=utf-8" });
+    if (download) {
+      headers.set(
+        "Content-Disposition",
+        'attachment; filename="arhchurch-events.html"'
+      );
+    }
+    const html =
+      method === "HEAD" ? null : embedContent(await asset.text(), content);
+    return privateResponse(new Response(html, { headers }));
   },
 };

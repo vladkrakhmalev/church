@@ -1,10 +1,31 @@
-import { defineConfig } from "vite";
+import { defineConfig, type Connect, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
 
+const redirectEvents: Connect.NextHandleFunction = (
+  request,
+  response,
+  next
+) => {
+  const url = new URL(request.url ?? "/", "http://localhost");
+  if (url.pathname !== "/events") return next();
+  response.writeHead(308, { Location: `/events/${url.search}` });
+  response.end();
+};
+
+const eventsPreview: Plugin = {
+  name: "events-directory-redirect",
+  configureServer(server) {
+    server.middlewares.use(redirectEvents);
+  },
+  configurePreviewServer(server) {
+    server.middlewares.use(redirectEvents);
+  },
+};
+
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), eventsPreview],
   base: "./",
   resolve: {
     alias: {

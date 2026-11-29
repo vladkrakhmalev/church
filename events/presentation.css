@@ -73,7 +73,7 @@ ul {
 
 .stage {
   display: grid;
-  grid-template-columns: minmax(0, 0cqw) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0fr) minmax(0, 1fr);
   align-content: center;
   align-items: center;
   gap: 0;
@@ -85,12 +85,15 @@ ul {
 }
 
 .stage:has(.countdown:not([inert])) {
-  grid-template-columns: minmax(0, 25cqw) minmax(0, 1fr);
-  column-gap: 5cqw;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 4cqw;
 }
 
 .countdown {
+  display: grid;
+  place-items: center;
   overflow: clip;
+  text-align: center;
   opacity: 1;
   visibility: visible;
   transform: translateX(0);
@@ -107,32 +110,35 @@ ul {
   transition-delay: 0s, 0s, 340ms;
 }
 
-.countdown-inner {
-  width: 25cqw;
-}
-
 #countdown-label {
   color: #83511a;
-  font-size: 1.55cqw;
+  font-size: 1.85cqw;
   font-weight: 600;
 }
 
 #timer {
   margin-top: 0.12em;
-  font: 600 6cqw / 1.15 var(--font-primary);
+  font: 600 7.6cqw / 1.15 var(--font-primary);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.035em;
+}
+
+.service-start {
+  margin-top: 0.2em;
+  font-size: 1.85cqw;
+  font-weight: 600;
 }
 
 .slides {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-items: start;
+  place-items: center;
 }
 
 .slide {
   grid-area: 1 / 1;
   width: min(100%, 70cqw);
+  text-align: center;
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
@@ -159,6 +165,10 @@ ul {
   text-wrap: balance;
 }
 
+.stage:has(.countdown:not([inert])) .slide h1 {
+  font-size: 3.25cqw;
+}
+
 .groups-schedule {
   margin-bottom: 1cqw;
   color: var(--color-text-secondary);
@@ -172,11 +182,28 @@ ul {
   list-style: none;
 }
 
-.groups-places {
+.groups-places,
+.dates {
   grid-template-columns: max-content minmax(0, 1fr);
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  text-align: start;
+}
+
+.groups-places {
   gap: 1.4cqw 2.5cqw;
   font-size: 2.45cqw;
   font-weight: 650;
+}
+
+.stage:has(.countdown:not([inert])) .groups-places {
+  grid-template-columns: minmax(0, 1fr);
+  text-align: center;
+}
+
+.stage:has(.countdown:not([inert])) .groups-places li {
+  row-gap: 0.2cqw;
 }
 
 .groups-places li {
@@ -192,27 +219,8 @@ ul {
   font-weight: 500;
 }
 
-.events-heading {
-  margin-bottom: 1.45cqw;
-}
-
-.events-heading h1 {
-  margin-bottom: 0.45cqw;
-}
-
-.period,
-.venue-note {
-  color: var(--color-text-secondary);
-  font-size: 1.55cqw;
-}
-
-.venue-note {
-  margin-top: 1.3cqw;
-}
-
 .dates {
   display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
   gap: 1.1cqw 2.2cqw;
 }
 
@@ -267,6 +275,7 @@ ul {
   display: block;
   width: 22cqw;
   height: auto;
+  margin-inline: auto;
 }
 
 .controls {
@@ -348,21 +357,17 @@ ul {
   }
 
   .stage:has(.countdown:not([inert])) {
-    grid-template-rows: clamp(5rem, 23cqw, 7.5rem) auto;
+    grid-template-rows: clamp(6rem, 27cqw, 9.5rem) auto;
     row-gap: 1rem;
   }
 
   .countdown {
-    align-self: start;
     max-height: 100%;
     height: 100%;
   }
 
-  .countdown-inner {
-    width: 100%;
-  }
-
-  #countdown-label {
+  #countdown-label,
+  .service-start {
     font-size: 0.95rem;
   }
 
@@ -374,7 +379,8 @@ ul {
     width: 100%;
   }
 
-  .slide h1 {
+  .slide h1,
+  .stage:has(.countdown:not([inert])) .slide h1 {
     margin-bottom: 1rem;
     font-size: clamp(1.55rem, 5.7cqw, 3rem);
     text-wrap: wrap;
@@ -385,35 +391,21 @@ ul {
     font-size: clamp(1rem, 3.5cqw, 1.6rem);
   }
 
-  .groups-places {
+  .groups-places,
+  .stage:has(.countdown:not([inert])) .groups-places {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.7rem;
     font-size: clamp(1.1rem, 4.1cqw, 2rem);
+    text-align: center;
   }
 
-  .groups-places li {
+  .groups-places li,
+  .stage:has(.countdown:not([inert])) .groups-places li {
     row-gap: 0.1rem;
   }
 
   .group-time {
     font-size: clamp(0.95rem, 3.7cqw, 1.4rem);
-  }
-
-  .events-heading {
-    margin-bottom: 0.85rem;
-  }
-
-  .events-heading h1 {
-    margin-bottom: 0.35rem;
-  }
-
-  .period,
-  .venue-note {
-    font-size: clamp(0.875rem, 3.5cqw, 1.1rem);
-  }
-
-  .venue-note {
-    margin-top: 0.8rem;
   }
 
   .dates {

@@ -1,4 +1,5 @@
 import churchMark from "../public/icon.svg?raw";
+import announcements from "./content.json";
 
 const slideDuration = 15_000;
 const serviceHour = 11;
@@ -15,10 +16,8 @@ type GroupPlace = string | { name: string; when: string };
 type EventItem = string | { title: string; details: string };
 
 type EventsContent = {
-  period: string;
   groups: { schedule?: string; places: GroupPlace[] };
   dates: { date: string; items: EventItem[] }[];
-  venueNote?: string;
 };
 
 function get<T extends HTMLElement = HTMLElement>(id: string): T {
@@ -34,8 +33,7 @@ function textElement(tag: "li" | "span", content: string, className = "") {
   return element;
 }
 
-function renderContent({ period, groups, dates, venueNote }: EventsContent) {
-  get("period").textContent = period;
+function renderContent({ groups, dates }: EventsContent) {
   const groupSchedule = get("groups-schedule");
   groupSchedule.textContent = groups.schedule ?? "";
   groupSchedule.hidden = !groups.schedule;
@@ -78,10 +76,6 @@ function renderContent({ period, groups, dates, venueNote }: EventsContent) {
       return row;
     })
   );
-
-  const venue = get("venue-note");
-  venue.textContent = venueNote ?? "";
-  venue.hidden = !venueNote;
 }
 
 function secondsToService(now: number) {
@@ -213,8 +207,7 @@ function loadPresentation() {
     const iconUrl = `data:image/svg+xml,${encodeURIComponent(churchMark)}`;
     get<HTMLLinkElement>("favicon").href = iconUrl;
     get<HTMLImageElement>("brand-mark").src = iconUrl;
-    const content = JSON.parse(get("events-content").textContent ?? "null");
-    renderContent(content as EventsContent);
+    renderContent(announcements);
     status.hidden = true;
     get("slides").hidden = false;
     startPresentation();

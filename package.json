@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build events --outDir ../dist/events --emptyOutDir",
     "build:events": "vite build events",
     "export:events": "node events/export.mjs",
     "start": "vite preview",

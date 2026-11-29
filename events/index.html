@@ -28,6 +28,9 @@
             <div class="countdown-inner">
               <p id="countdown-label">До начала богослужения</p>
               <p id="timer" role="timer" aria-labelledby="countdown-label"></p>
+              <p class="service-start">
+                Начало в <time datetime="11:00">11:00</time>
+              </p>
             </div>
           </aside>
 
@@ -43,12 +46,8 @@
               </section>
 
               <section class="slide" aria-labelledby="dates-title" inert>
-                <div class="events-heading">
-                  <h1 id="dates-title">Ближайшие события</h1>
-                  <p id="period" class="period"></p>
-                </div>
+                <h1 id="dates-title">Ближайшие события</h1>
                 <div id="event-dates" class="dates"></div>
-                <p id="venue-note" class="venue-note" hidden></p>
               </section>
 
               <section class="slide" aria-labelledby="telegram-title" inert>
@@ -93,9 +92,6 @@
         На весь экран
       </button>
     </nav>
-    <script id="events-content" type="application/json">
-      null
-    </script>
     <script type="module" src="./presentation.ts"></script>
   </body>
   <!-- Embedded font license

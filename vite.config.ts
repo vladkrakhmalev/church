@@ -1,26 +1,9 @@
-import { defineConfig, type Connect, type Plugin } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
 
-const redirectEvents: Connect.NextHandleFunction = (
-  request,
-  response,
-  next
-) => {
-  const url = new URL(request.url ?? "/", "http://localhost");
-  if (url.pathname !== "/events") return next();
-  response.writeHead(308, { Location: `/events/${url.search}` });
-  response.end();
-};
-
 const eventsEntry: Plugin = {
   name: "events-directory-entry",
-  configureServer(server) {
-    server.middlewares.use(redirectEvents);
-  },
-  configurePreviewServer(server) {
-    server.middlewares.use(redirectEvents);
-  },
   generateBundle: {
     order: "post",
     handler(_options, bundle) {

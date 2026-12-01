@@ -29,6 +29,8 @@
 | Team ID | `team_LO7E0mS5SXwA73bt7HhLjhKt` |
 | Automatically expose System Environment Variables | включено |
 | Node.js | `24.x` |
+| Vercel Authentication | выключено (`ssoProtection: null`) |
+| Password Protection | выключено (`passwordProtection: null`) |
 
 В проекте также задан Ignored Build Step, идентичный `ignoreCommand` из
 `vercel.json`. Он защищает от сборки основных веток даже до слияния конфигурации
@@ -45,14 +47,16 @@ esac
 Не заменять этот фильтр режимом «Only build previews for pull requests»:
 он отличается от схемы `chudyese` и может потребовать нового push после открытия PR.
 
-Превью наследуют стандартную Vercel Authentication команды: при переходе
-по ссылке может понадобиться вход в Vercel. Секреты и настройки приложения
-из `chudyese` сюда не переносятся.
+Все превью этого проекта общедоступны без авторизации. Vercel Authentication
+и Password Protection выключены на уровне проекта, для существующих и новых
+деплоев. Basic Auth и auth-прокси в приложении отсутствуют. Настройки авторизации
+и секреты из `chudyese` сюда не переносятся.
 
 ## Проверка
 
 1. Открыть PR из рабочей ветки в `main` и дождаться проверки Vercel.
-2. Перейти по Preview URL из PR, проверить загрузку страницы и ресурсов.
+2. Открыть Preview URL из PR без cookies и без входа в Vercel: страница и ресурсы
+   должны возвращать HTTP 200 без редиректа на вход и без запроса Basic Auth.
 3. Добавить коммит в эту же ветку: Vercel должен собрать новый commit SHA.
 4. Убедиться, что `dev`, `master`, `main` остаются запрещены и в `vercel.json`,
    и в Ignored Build Step проекта.

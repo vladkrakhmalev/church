@@ -1,0 +1,60 @@
+# Превью в Vercel
+
+Репозиторий подключён через Vercel GitHub Integration к проекту
+[`church-pr-previews`](https://vercel.com/vlads-projects-5fde7784/church-pr-previews).
+Схема повторяет `chudyese`, но без постоянного стенда `dev`.
+
+- Push в рабочую ветку создаёт превью; последующие push обновляют ссылку ветки.
+  Vercel показывает ссылку и статус деплоя в связанном pull request.
+- `dev`, `master` и `main` исключены. Merge в `main` не запускает Vercel.
+- Как и в `chudyese`, рабочая ветка может собраться до открытия PR.
+  Создание и закрытие PR не управляют сроком хранения деплоев:
+  старые превью удаляются согласно настройкам хранения Vercel.
+- Токен Vercel в GitHub Actions не нужен. Существующий workflow GitHub Pages
+  не меняется: он отдельно публикует основной сайт из `main`.
+
+`vercel.json` задаёт Vite, установку через `pnpm install --frozen-lockfile`,
+сборку `pnpm build` и каталог `dist`. Версия pnpm закреплена в `package.json`;
+в настройках Vercel выбран Node.js 24, как в `chudyese`.
+Маршрутизация использует HashRouter, поэтому SPA rewrite не требуется.
+Заголовок `X-Robots-Tag: noindex, nofollow` запрещает индексацию превью.
+
+## Настройки проекта
+
+| Настройка | Значение |
+| --- | --- |
+| Git repository | `vladkrakhmalev/church` |
+| Root Directory | корень репозитория |
+| Project ID | `prj_sl1fpHYB84ZuyIQoXevNnvMvBH8o` |
+| Team ID | `team_LO7E0mS5SXwA73bt7HhLjhKt` |
+| Automatically expose System Environment Variables | включено |
+| Node.js | `24.x` |
+
+В проекте также задан Ignored Build Step, идентичный `ignoreCommand` из
+`vercel.json`. Он защищает от сборки основных веток даже до слияния конфигурации
+в `main` и для старых веток, в которых ещё нет `vercel.json`:
+
+```sh
+case "$VERCEL_GIT_COMMIT_REF" in
+  ""|dev|master|main) exit 0 ;;
+  *) exit 1 ;;
+esac
+```
+
+У Vercel код `0` пропускает сборку, а `1` разрешает её.
+Не заменять этот фильтр режимом «Only build previews for pull requests»:
+он отличается от схемы `chudyese` и может потребовать нового push после открытия PR.
+
+Превью наследуют стандартную Vercel Authentication команды: при переходе
+по ссылке может понадобиться вход в Vercel. Секреты и настройки приложения
+из `chudyese` сюда не переносятся.
+
+## Проверка
+
+1. Открыть PR из рабочей ветки в `main` и дождаться проверки Vercel.
+2. Перейти по Preview URL из PR, проверить загрузку страницы и ресурсов.
+3. Добавить коммит в эту же ветку: Vercel должен собрать новый commit SHA.
+4. Убедиться, что `dev`, `master`, `main` остаются запрещены и в `vercel.json`,
+   и в Ignored Build Step проекта.
+
+Справка: [Git configuration](https://vercel.com/docs/project-configuration/git-configuration).

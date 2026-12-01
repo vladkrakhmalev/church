@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useLocation } from "react-router-dom";
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
 
 import { Icon } from "@shared/ui/icon";
@@ -25,11 +24,6 @@ const formatCountdown = (seconds: number): string =>
     .join(":");
 
 export const EventsPage = (): JSX.Element => {
-  const { search } = useLocation();
-  const prototype = new URLSearchParams(search).get("design");
-  const design =
-    prototype === "cards" || prototype === "calendar" ? prototype : "lines";
-
   const countdown = useServiceCountdown();
   const { slide, paused, changeSlide, togglePause } =
     useSlidePlayback(SLIDE_COUNT);
@@ -94,7 +88,7 @@ export const EventsPage = (): JSX.Element => {
   }, [changeSlide, showControls, toggleFullscreen, togglePause]);
 
   const slides = [
-    <GroupsSlide groupedByWeekday={design === "calendar"} />,
+    <GroupsSlide />,
     <UpcomingSlide />,
     <>
       <motion.h1 className="events-slide__title" variants={ITEM_MOTION}>
@@ -115,7 +109,6 @@ export const EventsPage = (): JSX.Element => {
     <MotionConfig reducedMotion="user">
       <main
         className="events-deck"
-        data-design={design}
         data-countdown={countdown !== null}
         onPointerDown={showControls}
         onPointerMove={showControls}

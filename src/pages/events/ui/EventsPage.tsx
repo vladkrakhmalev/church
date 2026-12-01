@@ -5,10 +5,7 @@ import { Icon } from "@shared/ui/icon";
 
 import telegramQr from "../assets/telegram-qr.png";
 import { ITEM_MOTION, SLIDE_MOTION } from "../model/presentationMotion";
-import {
-  SERVICE_START_HOUR,
-  useServiceCountdown,
-} from "../model/useServiceCountdown";
+import { useServiceCountdown } from "../model/useServiceCountdown";
 import { useSlidePlayback } from "../model/useSlidePlayback";
 import { GroupsSlide } from "./sections/GroupsSlide";
 import { UpcomingSlide } from "./sections/UpcomingSlide";
@@ -142,12 +139,6 @@ export const EventsPage = (): JSX.Element => {
                     aria-labelledby="events-clock-label"
                   >
                     {formatCountdown(countdown)}
-                  </p>
-                  <p>
-                    Начало в{" "}
-                    <time dateTime={`${SERVICE_START_HOUR}:00`}>
-                      {SERVICE_START_HOUR}:00
-                    </time>
                   </p>
                 </motion.aside>
               ) : null}

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-export const SERVICE_START_HOUR = 11;
+const SERVICE_START_HOUR = 11;
 
 const churchClock = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Europe/Moscow",

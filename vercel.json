@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm build",
+  "outputDirectory": "dist",
+  "git": {
+    "deploymentEnabled": {
+      "dev": false,
+      "master": false,
+      "main": false
+    }
+  },
+  "ignoreCommand": "if [ \"$VERCEL_ENV\" != \"preview\" ] || [ -z \"$VERCEL_GIT_PULL_REQUEST_ID\" ]; then exit 0; fi; case \"$VERCEL_GIT_COMMIT_REF\" in \"\"|dev|master|main) exit 0 ;; *) exit 1 ;; esac"
+}

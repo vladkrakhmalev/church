@@ -13,19 +13,37 @@ const redirectEvents: Connect.NextHandleFunction = (
   response.end();
 };
 
-const eventsPreview: Plugin = {
-  name: "events-directory-redirect",
+const eventsEntry: Plugin = {
+  name: "events-directory-entry",
   configureServer(server) {
     server.middlewares.use(redirectEvents);
   },
   configurePreviewServer(server) {
     server.middlewares.use(redirectEvents);
   },
+  generateBundle: {
+    order: "post",
+    handler(_options, bundle) {
+      const index = bundle["index.html"];
+      if (index?.type !== "asset" || typeof index.source !== "string") {
+        this.error("Missing index.html for the /events entry");
+      }
+      // Static hosts can serve the same React application at /events/.
+      this.emitFile({
+        type: "asset",
+        fileName: "events/index.html",
+        source: index.source.replace(
+          "<head>",
+          '<head>\n    <base href="../" />'
+        ),
+      });
+    },
+  },
 };
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), eventsPreview],
+  plugins: [react(), eventsEntry],
   base: "./",
   resolve: {
     alias: {

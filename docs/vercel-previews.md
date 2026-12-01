@@ -16,7 +16,8 @@
 `vercel.json` задаёт Vite, установку через `pnpm install --frozen-lockfile`,
 сборку `pnpm build` и каталог `dist`. Версия pnpm закреплена в `package.json`;
 в настройках Vercel выбран Node.js 24, как в `chudyese`.
-Маршрутизация использует HashRouter, поэтому SPA rewrite не требуется.
+Главная использует HashRouter, а сборка добавляет вход в то же React-приложение
+по адресу `/events/`. SPA rewrite не требуется.
 Заголовок `X-Robots-Tag: noindex, nofollow` запрещает индексацию превью.
 
 ## Настройки проекта

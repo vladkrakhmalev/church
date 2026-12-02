@@ -1,10 +1,32 @@
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
 
+const eventsEntry: Plugin = {
+  name: "events-directory-entry",
+  generateBundle: {
+    order: "post",
+    handler(_options, bundle) {
+      const index = bundle["index.html"];
+      if (index?.type !== "asset" || typeof index.source !== "string") {
+        this.error("Missing index.html for the /events entry");
+      }
+      // Static hosts can serve the same React application at /events/.
+      this.emitFile({
+        type: "asset",
+        fileName: "events/index.html",
+        source: index.source.replace(
+          "<head>",
+          '<head>\n    <base href="../" />'
+        ),
+      });
+    },
+  },
+};
+
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), eventsEntry],
   base: "./",
   resolve: {
     alias: {

@@ -10,8 +10,8 @@
 - Как и в `chudyese`, рабочая ветка может собраться до открытия PR.
   Создание и закрытие PR не управляют сроком хранения деплоев:
   старые превью удаляются согласно настройкам хранения Vercel.
-- Токен Vercel в GitHub Actions не нужен. Существующий workflow GitHub Pages
-  не меняется: он отдельно публикует основной сайт из `main`.
+- Токен Vercel в GitHub Actions не нужен. Основной сайт из `main` публикует
+  отдельный workflow. [Выпуск на Nginx](production.md).
 
 `vercel.json` задаёт Vite, установку через `pnpm install --frozen-lockfile`,
 сборку `pnpm build` и каталог `dist`. Версия pnpm закреплена в `package.json`;

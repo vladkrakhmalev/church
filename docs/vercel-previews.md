@@ -16,22 +16,22 @@
 `vercel.json` задаёт Vite, установку через `pnpm install --frozen-lockfile`,
 сборку `pnpm build` и каталог `dist`. Версия pnpm закреплена в `package.json`;
 в настройках Vercel выбран Node.js 24, как в `chudyese`.
-Главная использует HashRouter. Для прямого открытия `/events/` сборка создаёт
-`dist/events/index.html`, который загружает то же React-приложение.
+Главная использует HashRouter. Vercel направляет `/events/` и вложенные
+маршруты на общий `index.html`. Маршруты внутри раздела обрабатывает React.
 Заголовок `X-Robots-Tag: noindex, nofollow` запрещает индексацию превью.
 
 ## Настройки проекта
 
-| Настройка | Значение |
-| --- | --- |
-| Git repository | `vladkrakhmalev/church` |
-| Root Directory | корень репозитория |
-| Project ID | `prj_sl1fpHYB84ZuyIQoXevNnvMvBH8o` |
-| Team ID | `team_LO7E0mS5SXwA73bt7HhLjhKt` |
-| Automatically expose System Environment Variables | включено |
-| Node.js | `24.x` |
-| Vercel Authentication | выключено (`ssoProtection: null`) |
-| Password Protection | выключено (`passwordProtection: null`) |
+| Настройка                                         | Значение                               |
+| ------------------------------------------------- | -------------------------------------- |
+| Git repository                                    | `vladkrakhmalev/church`                |
+| Root Directory                                    | корень репозитория                     |
+| Project ID                                        | `prj_sl1fpHYB84ZuyIQoXevNnvMvBH8o`     |
+| Team ID                                           | `team_LO7E0mS5SXwA73bt7HhLjhKt`        |
+| Automatically expose System Environment Variables | включено                               |
+| Node.js                                           | `24.x`                                 |
+| Vercel Authentication                             | выключено (`ssoProtection: null`)      |
+| Password Protection                               | выключено (`passwordProtection: null`) |
 
 В проекте также задан Ignored Build Step, идентичный `ignoreCommand` из
 `vercel.json`. Он защищает от сборки основных веток даже до слияния конфигурации
@@ -63,3 +63,17 @@ esac
    и в Ignored Build Step проекта.
 
 Справка: [Git configuration](https://vercel.com/docs/project-configuration/git-configuration).
+
+## Редактор объявлений
+
+Слайды открываются по `/events/`, редактор — по `/events/admin/`.
+Функция `/api/announcements` использует стартовые объявления, пока
+хранилище не подключено.
+
+Чтобы включить публикацию в превью, подключите к проекту отдельное приватное
+Vercel Blob в окружении Preview. В окружении должна появиться переменная
+`BLOB_STORE_ID` для OIDC или `BLOB_READ_WRITE_TOKEN`. Добавьте
+`ANNOUNCEMENTS_ADMIN_KEY` со случайным ключом (например, из
+`openssl rand -hex 24`) в Preview и пересоберите ветку.
+Подключённые к одному Blob превью используют общий набор объявлений.
+Боевой сайт хранит свою копию на сервере, см. [выпуск на Nginx](production.md).

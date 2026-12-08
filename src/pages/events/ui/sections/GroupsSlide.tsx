@@ -1,17 +1,26 @@
 import { motion } from "motion/react";
 
-import { GROUP_MEETINGS } from "../../config/eventsContent";
+import type { GroupMeeting } from "@entities/announcement";
+
 import { ITEM_MOTION, LIST_MOTION } from "../../model/presentationMotion";
 
-export const GroupsSlide = (): JSX.Element => (
+export const GroupsSlide = ({
+  groups,
+}: {
+  groups: GroupMeeting[];
+}): JSX.Element => (
   <>
     <motion.h1 className="events-slide__title" variants={ITEM_MOTION}>
       Малые группы
     </motion.h1>
 
     <motion.ul className="events-list" variants={LIST_MOTION}>
-      {GROUP_MEETINGS.map(({ place, weekday, time }) => (
-        <motion.li key={place} className="events-entry" variants={ITEM_MOTION}>
+      {groups.map(({ place, weekday, time }) => (
+        <motion.li
+          key={JSON.stringify([place, weekday, time])}
+          className="events-entry"
+          variants={ITEM_MOTION}
+        >
           <p className="events-entry__meta">
             {weekday} · {time}
           </p>

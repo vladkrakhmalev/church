@@ -8,12 +8,27 @@ const EventsPage = lazy(() =>
   import("@pages/events").then(({ EventsPage: Page }) => ({ default: Page }))
 );
 
-type TRoute = {
+const EventsAdminPage = lazy(() =>
+  import("@pages/events-admin").then(({ EventsAdminPage: Page }) => ({
+    default: Page,
+  }))
+);
+
+export type TRoute = {
   path: string;
   element: ReactElement;
 };
 
-export const routes: TRoute[] = [
+const eventsRoute: TRoute = {
+  path: "/events",
+  element: (
+    <Suspense fallback={null}>
+      <EventsPage />
+    </Suspense>
+  ),
+};
+
+export const siteRoutes: TRoute[] = [
   {
     path: "/",
     element: (
@@ -24,11 +39,16 @@ export const routes: TRoute[] = [
       </>
     ),
   },
+  eventsRoute,
+];
+
+export const eventsRoutes: TRoute[] = [
+  eventsRoute,
   {
-    path: "/events/*",
+    path: "/events/admin",
     element: (
       <Suspense fallback={null}>
-        <EventsPage />
+        <EventsAdminPage />
       </Suspense>
     ),
   },

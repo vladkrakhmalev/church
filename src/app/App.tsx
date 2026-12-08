@@ -1,21 +1,19 @@
 import { BrowserRouter, HashRouter } from "react-router-dom";
 
-import { Router } from "./router/Router";
+import { Router, eventsRoutes, siteRoutes } from "./router";
 
 import "@shared/styles/globals.css";
 
 export const App = (): JSX.Element => {
-  const directEventsPath = window.location.pathname.match(
-    /^(.*)\/events(?:\/(?:index\.html)?)?$/
-  );
+  const directEventsPath = /^\/events(?:\/|$)/.test(window.location.pathname);
 
   return directEventsPath ? (
-    <BrowserRouter basename={directEventsPath[1] || undefined}>
-      <Router />
+    <BrowserRouter>
+      <Router routes={eventsRoutes} />
     </BrowserRouter>
   ) : (
     <HashRouter>
-      <Router />
+      <Router routes={siteRoutes} />
     </HashRouter>
   );
 };

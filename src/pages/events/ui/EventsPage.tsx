@@ -1,18 +1,20 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
 
 import { Icon } from "@shared/ui/icon";
 
-import telegramQr from "../assets/telegram-qr.png";
+import vkChatQr from "../assets/vk-chat-qr.png";
 import { ITEM_MOTION, SLIDE_MOTION } from "../model/presentationMotion";
+import { slidePages, upcomingPages } from "../model/slideContent";
+import { useAnnouncements } from "../model/useAnnouncements";
 import { useServiceCountdown } from "../model/useServiceCountdown";
 import { useSlidePlayback } from "../model/useSlidePlayback";
 import { GroupsSlide } from "./sections/GroupsSlide";
+import { PhoneReminderSlide } from "./sections/PhoneReminderSlide";
 import { UpcomingSlide } from "./sections/UpcomingSlide";
 
 import "./EventsPage.css";
 
-const SLIDE_COUNT = 3;
 const PAGE_TITLE = "Объявления · Церковь ЕХБ Архангельска";
 
 const formatCountdown = (seconds: number): string =>
@@ -22,8 +24,23 @@ const formatCountdown = (seconds: number): string =>
 
 export const EventsPage = (): JSX.Element => {
   const countdown = useServiceCountdown();
+  const showReminder = countdown !== null;
+  const { groups, events } = useAnnouncements();
+  const groupSlides = slidePages(groups);
+  const eventSlides = upcomingPages(events);
+  const groupCount = groupSlides.length;
+  const eventCount = eventSlides.length;
+  const slideIds = useMemo(
+    () => [
+      ...Array.from({ length: groupCount }, (_, page) => `groups-${page}`),
+      ...Array.from({ length: eventCount }, (_, page) => `events-${page}`),
+      "chat",
+      ...(showReminder ? ["phone-reminder"] : []),
+    ],
+    [groupCount, eventCount, showReminder]
+  );
   const { slide, paused, changeSlide, togglePause } =
-    useSlidePlayback(SLIDE_COUNT);
+    useSlidePlayback(slideIds);
   const [fullscreen, setFullscreen] = useState(false);
   const [controlsVisible, setControlsVisible] = useState(true);
   const hideControls = useRef<number>();
@@ -85,21 +102,22 @@ export const EventsPage = (): JSX.Element => {
   }, [changeSlide, showControls, toggleFullscreen, togglePause]);
 
   const slides = [
-    <GroupsSlide />,
-    <UpcomingSlide />,
+    ...groupSlides.map((page) => <GroupsSlide groups={page} />),
+    ...eventSlides.map((page) => <UpcomingSlide events={page} />),
     <>
       <motion.h1 className="events-slide__title" variants={ITEM_MOTION}>
-        Церковь в Telegram
+        Присоединяйтесь к церковному чату
       </motion.h1>
       <motion.img
         className="events-slide__qr"
-        src={telegramQr}
-        alt="QR-код для связи с церковью в Telegram"
-        width="330"
-        height="330"
+        src={vkChatQr}
+        alt="QR-код приглашения в церковный чат ВКонтакте"
+        width="784"
+        height="784"
         variants={ITEM_MOTION}
       />
     </>,
+    ...(showReminder ? [<PhoneReminderSlide />] : []),
   ];
 
   return (
@@ -148,7 +166,7 @@ export const EventsPage = (): JSX.Element => {
           <div className="events-deck__slides">
             <AnimatePresence mode="wait">
               <motion.section
-                key={slide}
+                key={slideIds[slide]}
                 className="events-slide"
                 initial="hidden"
                 animate="visible"

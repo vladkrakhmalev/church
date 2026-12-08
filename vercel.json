@@ -12,9 +12,14 @@
     }
   },
   "ignoreCommand": "case \"$VERCEL_GIT_COMMIT_REF\" in \"\"|dev|master|main) exit 0 ;; *) exit 1 ;; esac",
+  "rewrites": [{ "source": "/events/:path*", "destination": "/index.html" }],
   "headers": [
     {
       "source": "/:path*",
+      "rewrites": [
+        { "source": "/events", "destination": "/index.html" },
+        { "source": "/events/admin", "destination": "/index.html" }
+      ],
       "headers": [
         {
           "key": "X-Robots-Tag",

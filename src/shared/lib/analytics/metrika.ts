@@ -41,7 +41,9 @@ export const initMetrika = (): void => {
     clickmap: false,
     trackHash: false,
     trackLinks: false,
-    webvisor: false,
+    webvisor: ["arhchurch.ru", "www.arhchurch.ru"].includes(
+      window.location.hostname
+    ),
   });
 };
 

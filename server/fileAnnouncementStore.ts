@@ -4,7 +4,7 @@ import { readFile, rename, rm, writeFile } from "node:fs/promises";
 import {
   type AnnouncementStore,
   parseStoredAnnouncements,
-} from "./announcementStore.ts";
+} from "./announcementStore.js";
 
 export const createFileAnnouncementStore = (
   file: string

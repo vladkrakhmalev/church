@@ -1,8 +1,8 @@
 import { createServer } from "node:http";
 import { isAbsolute } from "node:path";
 
-import { createAnnouncementApi } from "./announcementApi.ts";
-import { createFileAnnouncementStore } from "./fileAnnouncementStore.ts";
+import { createAnnouncementApi } from "./announcementApi.js";
+import { createFileAnnouncementStore } from "./fileAnnouncementStore.js";
 
 const file = process.env.ANNOUNCEMENTS_FILE;
 const adminKey = process.env.ANNOUNCEMENTS_ADMIN_KEY;

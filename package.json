@@ -6,7 +6,8 @@
     "dev": "vite",
     "build": "vite build",
     "start": "vite preview",
-    "start:announcements": "node server/index.ts",
+    "build:announcements": "tsc -p server/tsconfig.json",
+    "start:announcements": "node build/announcements/server/index.js",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "lint:ts": "tsc --noEmit"

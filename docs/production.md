@@ -30,7 +30,7 @@ restrict,command="/usr/bin/rrsync -wo -no-del -munge /var/www/arhchurch.ru/dist"
 ## Страница объявлений и редактор
 
 Слайды доступны по `/events/`, редактор — по `/events/admin/`.
-Чтобы включить публикацию из редактора, запустите API на сервере с Node.js 24.
+Чтобы включить публикацию из редактора, запустите API на сервере с Node.js 20 или новее.
 API слушает loopback и сохраняет объявления в JSON-файл за пределами `dist`.
 Пока файл не создан, выдаются объявления из репозитория.
 
@@ -54,10 +54,10 @@ location = /api/announcements {
 Проверьте конфигурацию через `nginx -t` перед перезагрузкой.
 Если API временно недоступен, открытые слайды сохраняют последние загруженные объявления.
 
-Разместите исходники релиза вне публичного каталога, например в
-`/opt/arhchurch`. Процессу достаточно `package.json`, файлов `server/` и
-`src/entities/announcement/model/content.ts`. Для API не нужна установка
-npm-зависимостей. Пример `/etc/systemd/system/arhchurch-announcements.service`:
+Соберите API командой `pnpm build:announcements`. Разместите
+`build/announcements/` и `package.json` вне публичного каталога, например в
+`/opt/arhchurch`, сохранив структуру каталогов. На сервере API не требуется
+установка npm-зависимостей. Пример `/etc/systemd/system/arhchurch-announcements.service`:
 
 ```ini
 [Unit]
@@ -69,7 +69,7 @@ DynamicUser=yes
 StateDirectory=arhchurch-announcements
 Environment=ANNOUNCEMENTS_FILE=/var/lib/arhchurch-announcements/content.json
 EnvironmentFile=/etc/arhchurch-announcements.env
-ExecStart=/usr/bin/node /opt/arhchurch/server/index.ts
+ExecStart=/usr/bin/node /opt/arhchurch/build/announcements/server/index.js
 Restart=on-failure
 
 [Install]
@@ -86,12 +86,13 @@ WantedBy=multi-user.target
 
 ### Локальный запуск
 
-Из корня репозитория с Node.js 24:
+Из корня репозитория после установки зависимостей:
 
 ```sh
 export ANNOUNCEMENTS_FILE="$(mktemp -d)/content.json"
 export ANNOUNCEMENTS_ADMIN_KEY="$(openssl rand -hex 24)"
 printf '%s\n' "$ANNOUNCEMENTS_ADMIN_KEY"
+pnpm build:announcements
 pnpm start:announcements
 ```
 

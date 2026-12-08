@@ -1,10 +1,10 @@
 import { BlobPreconditionFailedError, get, put } from "@vercel/blob";
 
-import { createAnnouncementApi } from "../server/announcementApi.ts";
+import { createAnnouncementApi } from "../server/announcementApi.js";
 import {
   type AnnouncementStore,
   parseStoredAnnouncements,
-} from "../server/announcementStore.ts";
+} from "../server/announcementStore.js";
 
 const pathname = "church/announcements.json";
 

@@ -1,9 +1,9 @@
 import { createHash, randomUUID, timingSafeEqual } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
 
-import { DEFAULT_ANNOUNCEMENTS } from "../src/entities/announcement/model/content.ts";
-import type { AnnouncementStore } from "./announcementStore.ts";
-import { parseAnnouncements } from "./validateAnnouncements.ts";
+import { DEFAULT_ANNOUNCEMENTS } from "../src/entities/announcement/model/content.js";
+import type { AnnouncementStore } from "./announcementStore.js";
+import { parseAnnouncements } from "./validateAnnouncements.js";
 
 const MAX_BODY_BYTES = 64 * 1024;
 

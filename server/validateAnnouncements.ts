@@ -2,7 +2,7 @@ import {
   ANNOUNCEMENT_LIMITS,
   WEEKDAYS,
   type AnnouncementSnapshot,
-} from "../src/entities/announcement/model/content.ts";
+} from "../src/entities/announcement/model/content.js";
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null;

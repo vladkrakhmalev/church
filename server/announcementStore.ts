@@ -1,5 +1,5 @@
-import type { AnnouncementSnapshot } from "../src/entities/announcement/model/content.ts";
-import { parseAnnouncements } from "./validateAnnouncements.ts";
+import type { AnnouncementSnapshot } from "../src/entities/announcement/model/content.js";
+import { parseAnnouncements } from "./validateAnnouncements.js";
 
 export type AnnouncementStore = {
   read: () => Promise<AnnouncementSnapshot | null>;

@@ -4,6 +4,7 @@
   "installCommand": "pnpm install --frozen-lockfile",
   "buildCommand": "pnpm build",
   "outputDirectory": "dist",
+  "trailingSlash": false,
   "git": {
     "deploymentEnabled": {
       "dev": false,
@@ -12,6 +13,7 @@
     }
   },
   "ignoreCommand": "case \"$VERCEL_GIT_COMMIT_REF\" in \"\"|dev|master|main) exit 0 ;; *) exit 1 ;; esac",
+  "rewrites": [{ "source": "/events/:path*", "destination": "/" }],
   "headers": [
     {
       "source": "/:path*",

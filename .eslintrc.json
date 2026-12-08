@@ -27,6 +27,15 @@
       }
     ]
   },
+  "overrides": [
+    {
+      "files": ["api/**/*.ts", "server/**/*.ts"],
+      "rules": {
+        "no-restricted-syntax": "off",
+        "no-console": ["error", { "allow": ["error", "info"] }]
+      }
+    }
+  ],
   "settings": {
     "import/resolver": {
       "typescript": {
@@ -36,4 +45,3 @@
     }
   }
 }
-

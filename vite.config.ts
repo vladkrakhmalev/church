@@ -5,7 +5,9 @@ import path from "path";
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react()],
-  base: "./",
+  server: {
+    proxy: { "/api": "http://127.0.0.1:3075" },
+  },
   resolve: {
     alias: {
       "@app": path.resolve(__dirname, "./src/app"),

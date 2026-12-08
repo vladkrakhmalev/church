@@ -1,2 +1,2 @@
 export { Router } from "./Router";
-export { routes } from "./routes";
+export { eventsRoutes, siteRoutes } from "./routes";

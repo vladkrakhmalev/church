@@ -1,0 +1,127 @@
+.events-admin {
+  display: grid;
+  gap: 1.5rem;
+  width: min(100% - 2rem, 54rem);
+  margin: 0 auto;
+  padding-block: 1.5rem 3rem;
+  color: var(--color-text-primary);
+  font:
+    1rem / 1.45 system-ui,
+    sans-serif;
+}
+
+.events-admin h1 {
+  font: 600 clamp(1.45rem, 4.5vw, 2.3rem) / 1.2 var(--font-primary);
+}
+
+.events-admin__header,
+.events-admin__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+}
+
+.events-admin__header {
+  min-height: 2.75rem;
+  justify-content: space-between;
+}
+
+.events-admin__header a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.events-admin form {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.events-admin fieldset {
+  min-width: 0;
+  display: grid;
+  gap: 0.65rem;
+  border: 0;
+}
+
+.events-admin legend {
+  padding-bottom: 0.65rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.events-admin__row {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.65rem;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: var(--color-bg-secondary);
+}
+
+.events-admin__row--group {
+  grid-template-columns: minmax(0, 1fr) minmax(8rem, 0.65fr) minmax(
+      7rem,
+      0.65fr
+    ) auto;
+}
+
+.events-admin label {
+  min-width: 0;
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 600;
+}
+
+.events-admin__key {
+  width: min(100%, 23rem);
+}
+
+.events-admin input,
+.events-admin select,
+.events-admin button {
+  min-height: 2.75rem;
+  border-radius: 0.45rem;
+  font: inherit;
+}
+
+.events-admin input,
+.events-admin select {
+  width: 100%;
+  padding-inline: 0.6rem;
+  border: 1px solid #a49a90;
+  background: var(--color-bg-secondary);
+  color: inherit;
+}
+
+.events-admin button {
+  justify-self: start;
+  padding: 0.45rem 0.75rem;
+  border: 0;
+  background: #f1e5d8;
+  color: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.events-admin button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.events-admin .events-admin__primary {
+  padding-inline: 1.15rem;
+  background: var(--color-primary);
+}
+
+.events-admin [role="alert"] {
+  color: #9e2c21;
+}
+
+@media (max-width: 40rem) {
+  .events-admin__row,
+  .events-admin__row--group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

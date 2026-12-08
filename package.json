@@ -1,16 +1,20 @@
 {
   "name": "church",
   "version": "0.1.0",
+  "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "start": "vite preview",
+    "build:announcements": "tsc -p server/tsconfig.json",
+    "start:announcements": "node build/announcements/server/index.js",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "lint:ts": "tsc --noEmit"
   },
   "dependencies": {
     "@flaticon/flaticon-uicons": "^3.3.1",
+    "@vercel/blob": "^2.9.0",
     "clsx": "^2.1.1",
     "embla-carousel-autoplay": "^8.6.0",
     "embla-carousel-react": "^8.6.0",

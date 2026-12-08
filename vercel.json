@@ -16,10 +16,6 @@
   "headers": [
     {
       "source": "/:path*",
-      "rewrites": [
-        { "source": "/events", "destination": "/index.html" },
-        { "source": "/events/admin", "destination": "/index.html" }
-      ],
       "headers": [
         {
           "key": "X-Robots-Tag",

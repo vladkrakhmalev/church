@@ -33,21 +33,18 @@ export const initMetrika = (): void => {
 
     const tag = document.createElement("script");
     tag.async = true;
-    tag.src = `https://mc.yandex.ru/metrika/tag.js?id=${counterId}`;
+    // Общий скрипт Метрики содержит модуль Вебвизора.
+    tag.src = "https://mc.yandex.ru/metrika/tag.js";
     document.head.append(tag);
   }
-
-  const webvisor = ["arhchurch.ru", "www.arhchurch.ru"].includes(
-    window.location.hostname
-  );
 
   window.ym(counterId, "init", {
     clickmap: false,
     trackHash: false,
     trackLinks: false,
-    // Используем настройки счётчика, встроенные в tag.js с его номером.
-    ssr: webvisor,
-    webvisor,
+    webvisor: ["arhchurch.ru", "www.arhchurch.ru"].includes(
+      window.location.hostname
+    ),
   });
 };
 

@@ -1,42 +1,93 @@
-name: Deploy
+name: Deploy to production
 
 on:
   push:
-    branches: ["main"]
+    branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: "pages"
-  cancel-in-progress: true
 
 jobs:
-  init:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Install pnpm
         uses: pnpm/action-setup@v4
       - name: Setup Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: "pnpm"
       - name: Install dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
       - name: Build
         run: pnpm build
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Upload site files
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          path: "./dist"
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          name: site
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
+
+  publish:
+    if: github.repository == 'vladkrakhmalev/church' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: production
+      url: https://arhchurch.ru/
+    concurrency:
+      group: church-production
+      cancel-in-progress: false
+    steps:
+      - name: Download site files
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: site
+          path: dist/
+      - name: Publish to Nginx
+        env:
+          PRODUCTION_SSH_KEY: ${{ secrets.PRODUCTION_SSH_KEY }}
+          PRODUCTION_SSH_KNOWN_HOSTS: ${{ vars.PRODUCTION_SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          test -s dist/index.html
+          test -d dist/assets
+          : "${PRODUCTION_SSH_KEY:?Missing production SSH key}"
+          : "${PRODUCTION_SSH_KNOWN_HOSTS:?Missing production SSH host key}"
+
+          ssh_dir=$(mktemp -d)
+          trap 'rm -rf -- "$ssh_dir"' EXIT
+          umask 077
+          printf '%s\n' "$PRODUCTION_SSH_KEY" > "$ssh_dir/id_ed25519"
+          printf '%s\n' "$PRODUCTION_SSH_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          unset PRODUCTION_SSH_KEY
+
+          ssh_command="ssh -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=10 -o GlobalKnownHostsFile=/dev/null -o UserKnownHostsFile=$ssh_dir/known_hosts -i $ssh_dir/id_ed25519"
+          destination=arhchurch-deploy@arhchurch.ru
+
+          # Сначала передаём ресурсы. Старые файлы нужны уже открытым страницам.
+          rsync --checksum --recursive --perms --exclude=/index.html \
+            --rsh="$ssh_command" dist/ "$destination:."
+
+          main_sha=$(git ls-remote "https://github.com/$GITHUB_REPOSITORY.git" refs/heads/main | cut -f1)
+          if [[ "$main_sha" != "$GITHUB_SHA" ]]; then
+            echo '::error::This run no longer represents main. Deploy the current main commit.'
+            exit 1
+          fi
+
+          rsync --checksum --perms --rsh="$ssh_command" dist/index.html "$destination:index.html"
+          curl --fail --silent --show-error --retry 2 --max-time 10 \
+            "https://arhchurch.ru/?release=$GITHUB_SHA" --output "$ssh_dir/live-index.html"
+          cmp dist/index.html "$ssh_dir/live-index.html"

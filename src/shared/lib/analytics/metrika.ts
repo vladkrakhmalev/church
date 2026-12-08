@@ -37,13 +37,17 @@ export const initMetrika = (): void => {
     document.head.append(tag);
   }
 
+  const webvisor = ["arhchurch.ru", "www.arhchurch.ru"].includes(
+    window.location.hostname
+  );
+
   window.ym(counterId, "init", {
     clickmap: false,
     trackHash: false,
     trackLinks: false,
-    webvisor: ["arhchurch.ru", "www.arhchurch.ru"].includes(
-      window.location.hostname
-    ),
+    // Используем настройки счётчика, встроенные в tag.js с его номером.
+    ssr: webvisor,
+    webvisor,
   });
 };
 

@@ -59,6 +59,7 @@ export const Button = ({
         href={href}
         shouldOpenInNewTab={shouldOpenInNewTab}
         className={buttonClassName}
+        onClick={handleClick}
       >
         {buttonContent}
       </NavLink>

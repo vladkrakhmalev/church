@@ -2,6 +2,7 @@
 
 import { Button } from "@shared/ui/button";
 import { Transition } from "@shared/ui/transition";
+import { trackMetrikaGoal } from "@shared/lib/analytics/metrika";
 
 import "./HeroSection.css";
 
@@ -25,13 +26,19 @@ export const HeroSection = (): JSX.Element => (
 
             <Transition isChildren>
               <div className="hero-section__actions">
-                <Button icon="sr-arrow-down" href="#schedule" variant="primary">
+                <Button
+                  icon="sr-arrow-down"
+                  href="#schedule"
+                  variant="primary"
+                  onClick={() => trackMetrikaGoal("hero_schedule")}
+                >
                   Расписание служений
                 </Button>
                 <Button
                   icon="sr-arrow-down"
                   href="#contacts"
                   variant="secondary"
+                  onClick={() => trackMetrikaGoal("hero_contacts")}
                 >
                   Связаться с нами
                 </Button>
